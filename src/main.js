@@ -1196,7 +1196,7 @@ async function updatePromoBanner() {
 // ── Home = Browse (merged home + directory) ─────────────────────────────────
 // The landing renders the trade chips, then the full filterable directory below.
 function renderHome() {
-  const allTrades = [...new Set(listings.map(l => l.trade))].sort()
+  const allTrades = [...new Set(listings.map(l => l.trade))].filter(t => t && t !== 'Pending review').sort()
   const catsEl = document.getElementById('trade-cats')
   if (catsEl) {
     catsEl.classList.add('icon-cats')
@@ -2556,6 +2556,12 @@ window.submitListing = async function () {
   const service_radius = parseInt(document.getElementById('f-service-radius')?.value) || 30
   const cities = selectedCities.length > 0 ? selectedCities : (isNationwide ? ['Nationwide'] : (city ? [city] : []))
   const after_hours = !!document.getElementById('f-emergency')?.checked
+  // One listing per business: block a second listing on the same phone number.
+  const { data: samePhone } = await supabase.from('listings').select('id').eq('phone', phone).limit(1)
+  if (samePhone && samePhone.length) {
+    toast('A listing with this phone number already exists. Each business gets one listing. Log in to edit yours, or email support@tradee.org.')
+    return
+  }
   const { error } = await supabase.from('listings').insert({
     name, contact_name, phone, email, trade, trades, pending_trades, province, city: cities[0] || city, cities, callout, travel_rate, rate, rate_type, description, credentials, years_experience, tier: selectedTier,
     user_id: userId, certificate_urls, photo_url, lat, lng, service_radius, after_hours
