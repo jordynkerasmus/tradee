@@ -67,8 +67,8 @@ function page(trade, city) {
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow">
 <meta property="og:site_name" content="Tradee"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/icon-512.png"><meta property="og:locale" content="en_ZA">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}/icon-512.png">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/og-image.png"><meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"${esc(tLabel)}","areaServed":{"@type":"City","name":"${esc(cLabel)}"},"provider":{"@type":"Organization","name":"Tradee","url":"${BASE}/"},"url":"${url}"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tradee","item":"${BASE}/"},{"@type":"ListItem","position":2,"name":"${esc(tLabel)}s in ${esc(cLabel)}","item":"${url}"}]}</script>
 <style>

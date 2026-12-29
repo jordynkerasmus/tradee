@@ -1197,6 +1197,17 @@ async function updatePromoBanner() {
 // The landing renders the trade chips, then the full filterable directory below.
 function renderHome() {
   const allTrades = [...new Set(listings.map(l => l.trade))].filter(t => t && t !== 'Pending review').sort()
+  const proofEl = document.getElementById('hero-proof')
+  if (proofEl && listings.length) {
+    const provinces = new Set(listings.map(l => l.province).filter(Boolean)).size
+    const reviewTotal = listings.reduce((n, l) => n + (l.reviews ? l.reviews.length : 0), 0)
+    proofEl.innerHTML = [
+      `<span><b>${listings.length}</b> businesses</span>`,
+      `<span><b>${provinces}</b> province${provinces !== 1 ? 's' : ''}</span>`,
+      reviewTotal ? `<span><b>${reviewTotal}</b> customer review${reviewTotal !== 1 ? 's' : ''}</span>` : '<span>Real customer reviews</span>',
+      '<span>Free to list</span>'
+    ].join('<span style="opacity:0.4;">·</span>')
+  }
   const catsEl = document.getElementById('trade-cats')
   if (catsEl) {
     catsEl.classList.add('icon-cats')
@@ -1929,7 +1940,7 @@ function featuredMiniHTML(l) {
   const av = l.photo_url ? `<img src="${escHtml(l.photo_url)}" style="width:100%;height:100%;object-fit:cover;">` : initials(l.name)
   const verified = l.verified_approved ? '<span style="font-size:9px;color:#22C55E;border:1px solid #22C55E;border-radius:3px;padding:1px 5px;">Verified</span>' : ''
   const after = l.after_hours ? '<span style="font-size:9px;color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:1px 5px;">After Hrs</span>' : ''
-  const reviewStr = reviewCount > 0 ? `★ ${rd} <span style="color:var(--charcoal-6);">(${reviewCount})</span>` : '<span style="color:var(--amber);">★</span> <span style="color:var(--charcoal-6);">No reviews yet</span>'
+  const reviewStr = reviewCount > 0 ? `★ ${rd} <span style="color:var(--charcoal-6);">(${reviewCount})</span>` : '<span style="font-size:10px;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 8px;letter-spacing:0.04em;">New on Tradee</span>'
   return `<div class="feat-mini" onclick="openProfile(${l.id})">
     <span style="position:absolute;top:8px;right:8px;background:var(--amber);color:var(--charcoal);font-size:8px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;">Featured</span>
     <div style="width:36px;height:36px;border-radius:7px;background:var(--charcoal-3);display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:'Bebas Neue',sans-serif;font-size:1.05rem;margin-bottom:7px;overflow:hidden;">${av}</div>
@@ -1956,7 +1967,7 @@ function squareCardHTML(l, rankNum, featured, hidden) {
     ? `<div class="sc-top-right">${featuredBadge}${verifiedBadge}${afterBadge}</div>` : ''
   const ratingStr = rd
     ? `<span style="color:var(--amber);">★</span> <span style="color:var(--white);font-weight:700;">${rd}</span> <span style="color:var(--charcoal-6);">(${reviewCount})</span>`
-    : '<span style="color:var(--amber);">★</span> <span style="color:var(--charcoal-6);">No reviews yet</span>'
+    : '<span style="font-size:10px;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 8px;letter-spacing:0.04em;">New on Tradee</span>'
   return `<div class="square-card${featured ? ' square-card--featured' : ''}${hidden ? ' more-hidden' : ''}"${hidden ? ' style="display:none"' : ''} onclick="openProfile(${l.id})">
     <div class="sc-top">
       <div class="sc-av2">${av}</div>
@@ -1981,7 +1992,7 @@ function compactRowHTML(l) {
   const av = l.photo_url ? `<img src="${escHtml(l.photo_url)}">` : initials(l.name)
   const verified = l.verified_approved ? '<span style="color:#22C55E;font-size:12px;" title="Verified">✔</span>' : ''
   const after = l.after_hours ? '<span class="compact-mini" style="color:var(--amber);border:0.5px solid var(--amber);">After Hours</span>' : ''
-  const ratingStr = rd ? `★ ${rd} (${reviewCount})` : 'No reviews yet'
+  const ratingStr = rd ? `★ ${rd} (${reviewCount})` : 'New on Tradee'
   return `<div class="compact-row" onclick="openProfile(${l.id})">
     <div class="compact-av">${av}</div>
     <div style="flex:1;min-width:0;">

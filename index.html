@@ -14,13 +14,13 @@
 <meta property="og:description" content="Find rated, reviewed local plumbers, electricians, builders, painters and more. Free to use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.tradee.org/">
-<meta property="og:image" content="https://www.tradee.org/icon-512.png">
+<meta property="og:image" content="https://www.tradee.org/og-image.png">
 <meta property="og:locale" content="en_ZA">
 <!-- Twitter -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tradee — Find Trusted Tradespeople in South Africa">
 <meta name="twitter:description" content="Find rated, reviewed local plumbers, electricians, builders, painters and more. Free to use.">
-<meta name="twitter:image" content="https://www.tradee.org/icon-512.png">
+<meta name="twitter:image" content="https://www.tradee.org/og-image.png">
 <!-- Structured data -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Tradee","url":"https://www.tradee.org/","description":"South Africa's trade directory connecting homeowners with trusted local tradespeople.","potentialAction":{"@type":"SearchAction","target":"https://www.tradee.org/?trade={search_term_string}","query-input":"required name=search_term_string"}}
@@ -108,6 +108,9 @@ nav { background: var(--charcoal-2); border-bottom: 1px solid var(--charcoal-3);
 .hero-compact { padding: 2.5rem 2rem 2rem; }
 .hero-compact h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; margin-bottom: 0.65rem; }
 .hero-compact .hero-sub { font-size: 1rem; margin-bottom: 1.4rem; }
+.hero-proof { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 1.1rem; font-size: 13px; color: var(--charcoal-6); letter-spacing: 0.02em; }
+.hero-proof span { white-space: nowrap; }
+.hero-proof b { color: var(--amber); font-weight: 700; }
 .hero-compact::before { font-size: clamp(6rem, 20vw, 13rem); }
 .trade-cats-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--charcoal-6); margin-bottom: 0.85rem; text-align: center; }
 .smart-search { max-width: 700px; margin: 0 auto 1.25rem; position: relative; }
@@ -586,6 +589,7 @@ nav { background: var(--charcoal-2); border-bottom: 1px solid var(--charcoal-3);
         Search
       </div>
     </div>
+    <div id="hero-proof" class="hero-proof"></div>
   </div>
   <div class="directory-wrap">
     <div class="trade-cats-label">Browse by trade</div>
