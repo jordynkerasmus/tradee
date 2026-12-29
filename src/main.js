@@ -392,7 +392,9 @@ async function renderDashboard() {
         <div style="background:var(--charcoal-3);border:1px solid var(--charcoal-4);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
           <span style="font-size:13px;color:var(--charcoal-6);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${profileUrl(listing)}</span>
           <button class="btn btn-primary btn-sm" onclick="copyProfileLink(${listing.id})">🔗 Copy Link</button>
+          <button class="btn btn-sm" style="background:#25D366;color:#1C1917;font-weight:700;border:none;" onclick="requestReviewWhatsApp(${listing.id})">Ask for a review on WhatsApp</button>
         </div>
+        <div class="form-hint" style="margin-top:6px;">Reviews push you up the rankings. After every job, tap the WhatsApp button and send it to your client.</div>
       </div>
     </div>
 
@@ -2230,6 +2232,14 @@ window.copyProfileLink = function (id) {
 
 window.goBack = function () {
   window.history.back()
+}
+
+window.requestReviewWhatsApp = function (id) {
+  const listing = listings.find(l => l.id === id)
+  const url = listing ? profileUrl(listing) : `${window.location.origin}/profile/${id}`
+  const name = listing ? listing.name : 'us'
+  const msg = `Hi! Thank you for choosing ${name}. Would you mind leaving us a quick rating on Tradee? It takes under a minute and helps us a lot: ${url}`
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')
 }
 
 // ── Reviews ───────────────────────────────────────────────────────────────────

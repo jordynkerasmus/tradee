@@ -95,7 +95,33 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ ok: true, checked: listings?.length || 0, warned, downgraded }),
+    // ── Review nudge ──────────────────────────────────────────────────────
+    // 30 days after signup (then at most every 90 days), remind each business
+    // to share their profile link with recent clients for reviews. Capped per
+    // run to stay well inside the email quota.
+    const NUDGE_CAP = 20
+    const slugify = (name: string, id: number) =>
+      `${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${id}`
+    const d30 = new Date(now - 30 * DAY).toISOString()
+    const d90 = new Date(now - 90 * DAY).toISOString()
+    const { data: nudgees } = await supabase
+      .from('listings')
+      .select('id, name, email, created_at, review_nudge_at')
+      .not('email', 'is', null)
+      .lt('created_at', d30)
+      .or(`review_nudge_at.is.null,review_nudge_at.lt.${d90}`)
+      .limit(NUDGE_CAP)
+    let nudged = 0
+    for (const l of nudgees || []) {
+      const link = `${SITE}/profile/${slugify(l.name, l.id)}`
+      const body = `Reviews are how customers choose on Tradee, and they push you up the rankings.<br><br>Think of your last 5 clients and send each one your profile link. Ask them for a quick rating, it takes them under a minute:<br><br><strong style="color:#F59E0B;">${link}</strong><br><br>Tip: there is also an "Ask for a review on WhatsApp" button on your dashboard that writes the message for you.`
+      await sendEmail(l.email, `${l.name}, ask your last 5 clients for a review`,
+        emailHtml('Grow your ranking with reviews', body, 'Open my dashboard →'))
+      await supabase.from('listings').update({ review_nudge_at: new Date(now).toISOString() }).eq('id', l.id)
+      nudged++
+    }
+
+    return new Response(JSON.stringify({ ok: true, checked: listings?.length || 0, warned, downgraded, nudged }),
       { headers: { 'Content-Type': 'application/json' } })
   } catch (err) {
     return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers: { 'Content-Type': 'application/json' } })
