@@ -1211,6 +1211,20 @@ function renderHome() {
   const catsEl = document.getElementById('trade-cats')
   if (catsEl) {
     catsEl.classList.add('icon-cats')
+    if (!catsEl._arrowsWired) {
+      catsEl._arrowsWired = true
+      const update = () => {
+        const l = document.getElementById('cats-arrow-l'), r = document.getElementById('cats-arrow-r')
+        if (!l || !r) return
+        const max = catsEl.scrollWidth - catsEl.clientWidth
+        l.classList.toggle('cats-arrow-hidden', catsEl.scrollLeft <= 4)
+        r.classList.toggle('cats-arrow-hidden', max <= 8 || catsEl.scrollLeft >= max - 4)
+      }
+      catsEl.addEventListener('scroll', update, { passive: true })
+      window.addEventListener('resize', update)
+      window.scrollCats = dir => catsEl.scrollBy({ left: dir * Math.round(catsEl.clientWidth * 0.7), behavior: 'smooth' })
+      setTimeout(update, 50)
+    }
     catsEl.innerHTML = allTrades.map(t =>
       `<div class="cat-chip" data-trade="${escHtml(t)}">
         <div class="cat-ico">${tradeIconSVG(t)}</div>
