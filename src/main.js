@@ -1204,7 +1204,7 @@ function renderHome() {
     proofEl.innerHTML = [
       `<span><b>${listings.length}</b> businesses</span>`,
       `<span><b>${provinces}</b> province${provinces !== 1 ? 's' : ''}</span>`,
-      reviewTotal ? `<span><b>${reviewTotal}</b> customer review${reviewTotal !== 1 ? 's' : ''}</span>` : '<span>Real customer reviews</span>',
+      reviewTotal >= 5 ? `<span><b>${reviewTotal}</b> customer reviews</span>` : '<span>Real customer reviews</span>',
       '<span>Free to list</span>'
     ].join('<span style="opacity:0.4;">·</span>')
   }
