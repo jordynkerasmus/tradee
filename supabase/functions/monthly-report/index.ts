@@ -48,6 +48,7 @@ Deno.serve(async (req) => {
         profile_view: 0,
         phone_click: 0,
         email_click: 0,
+        profile_share: 0,
         whatsapp_click: 0,
         review_left: 0,
       }
@@ -72,11 +73,9 @@ Deno.serve(async (req) => {
       // Tips based on listing data
       const tips = []
       if (!listing.rating_avg || listing.rating_avg < 4) tips.push('📸 Ask satisfied clients to leave a review — listings with 4+ stars get 3× more profile views.')
-      if (listing.tier === 'free') tips.push('⭐ Upgrade to <strong>Verified (R149/mo)</strong> to unlock priority ranking, verified badge, and credentials display.')
-      if (listing.tier === 'verified') tips.push('🚀 Upgrade to <strong>Premium (R249/mo)</strong> for featured placement at the top of the directory — maximum visibility.')
       if (!counts.whatsapp_click && counts.profile_view > 0) tips.push('💬 Add your WhatsApp number to your profile — clients in SA prefer WhatsApp over calls.')
       if (counts.profile_view < 10) tips.push('🔗 Share your profile link with past clients and on social media to get more visibility.')
-      tips.push('✏️ Log in to <a href="https://tradee-dusky.vercel.app" style="color:#F59E0B;">tradee.vercel.app</a> to update your rates, description or photos anytime.')
+      tips.push('✏️ Log in to <a href="https://www.tradee.org" style="color:#F59E0B;">tradee.org</a> to update your rates, description or photos anytime.')
 
       const reviewsHTML = monthReviews && monthReviews.length > 0
         ? monthReviews.map(r => `
@@ -87,6 +86,8 @@ Deno.serve(async (req) => {
           </div>`).join('')
         : '<p style="color:#78716C;font-size:14px;">No reviews this month yet — share your profile link to get more!</p>'
 
+      const slug = String(listing.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      const profileLink = `https://www.tradee.org/profile/${slug}-${listing.id}`
       const html = `
 <!DOCTYPE html>
 <html>
@@ -132,6 +133,11 @@ Deno.serve(async (req) => {
         <div style="color:#A8A29E;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;">Call / Email Clicks</div>
         <div style="color:#78716C;font-size:11px;margin-top:3px;">Phone: ${counts.phone_click} · Email: ${counts.email_click}</div>
       </div>
+      <div style="background:#292524;border-radius:12px;padding:1.25rem;text-align:center;border:1px solid #3D3935;">
+        <div style="font-size:2.5rem;font-weight:700;color:#F59E0B;line-height:1;">${counts.profile_share}</div>
+        <div style="color:#A8A29E;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;">Profile Shares</div>
+        <div style="color:#78716C;font-size:11px;margin-top:3px;">Times you shared your link</div>
+      </div>
     </div>
 
     <!-- Reviews + Rating -->
@@ -162,9 +168,16 @@ Deno.serve(async (req) => {
       ${tips.map(t => `<div style="font-size:14px;color:#D6D3D1;margin-bottom:10px;line-height:1.5;">${t}</div>`).join('')}
     </div>
 
+    <!-- Review ask: every month, with their own link -->
+    <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.5rem;margin-bottom:1rem;text-align:center;">
+      <div style="color:#FFFDF9;font-size:15px;font-weight:700;margin-bottom:6px;">Ask your recent clients for a review</div>
+      <div style="color:#A8A29E;font-size:13px;line-height:1.6;margin-bottom:10px;">Reviews decide your ranking. Send this link to the clients you worked for this month, or tap the "Ask for a review on WhatsApp" button on your dashboard.</div>
+      <a href="${profileLink}" style="color:#F59E0B;font-weight:700;font-size:13px;word-break:break-all;">${profileLink}</a>
+    </div>
+
     <!-- CTA -->
     <div style="text-align:center;margin-bottom:2rem;">
-      <a href="https://tradee-dusky.vercel.app" style="display:inline-block;background:#F59E0B;color:#1C1917;font-weight:700;padding:14px 32px;border-radius:6px;text-decoration:none;font-size:15px;">Update My Listing →</a>
+      <a href="https://www.tradee.org" style="display:inline-block;background:#F59E0B;color:#1C1917;font-weight:700;padding:14px 32px;border-radius:6px;text-decoration:none;font-size:15px;">Update My Listing →</a>
     </div>
 
     <!-- Footer -->

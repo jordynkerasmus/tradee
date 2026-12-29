@@ -2250,6 +2250,7 @@ window.trackContact = function (id, type) {
 window.copyProfileLink = function (id) {
   const listing = listings.find(l => l.id === id)
   const url = listing ? profileUrl(listing) : `${window.location.origin}/profile/${id}`
+  trackEvent('profile_share', id)
   navigator.clipboard.writeText(url).then(() => {
     toast('Profile link copied! Send it to your clients.')
   }).catch(() => {
@@ -2266,6 +2267,7 @@ window.requestReviewWhatsApp = function (id) {
   const url = listing ? profileUrl(listing) : `${window.location.origin}/profile/${id}`
   const name = listing ? listing.name : 'us'
   const msg = `Hi! Thank you for choosing ${name}. Would you mind leaving us a quick rating on Tradee? It takes under a minute and helps us a lot: ${url}`
+  trackEvent('profile_share', id)
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')
 }
 

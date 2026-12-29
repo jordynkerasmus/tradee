@@ -89,6 +89,11 @@ Deno.serve(async (req) => {
     </div>
 
     <!-- Upgrade nudge -->
+    <div style="background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.3);border-radius:12px;padding:1.5rem;margin-bottom:1rem;text-align:center;">
+      <div style="color:#FFFDF9;font-size:15px;font-weight:700;margin-bottom:6px;">Your first move: ask for 5 reviews</div>
+      <div style="color:#A8A29E;font-size:13px;line-height:1.6;">Reviews decide your ranking on Tradee. Think of your last 5 clients, open your Dashboard and tap <strong style="color:#25D366;">"Ask for a review on WhatsApp"</strong> — it writes the message for you. Do it today while the jobs are fresh in their minds.</div>
+    </div>
+
     <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;text-align:center;">
       <div style="color:#F59E0B;font-weight:700;font-size:14px;margin-bottom:6px;">⭐ Want more leads?</div>
       <div style="color:#A8A29E;font-size:13px;line-height:1.6;margin-bottom:1rem;">Upgrade to <strong style="color:#FFFDF9;">Verified (R149/mo)</strong> or <strong style="color:#F59E0B;">Premium (R249/mo)</strong> to appear at the top of the directory and unlock the verified badge.</div>
