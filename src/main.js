@@ -1707,9 +1707,9 @@ function renderMap() {
 
   if (!_map) {
     _map = L.map('map-container', { zoomControl: true }).setView([-28.4793, 24.6727], 6)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap © CARTO',
-      maxZoom: 18,
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 19,
     }).addTo(_map)
   }
 
