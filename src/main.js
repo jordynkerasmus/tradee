@@ -1737,6 +1737,8 @@ function renderMap() {
       <div style="font-size:12px;color:#A8A29E;margin-bottom:4px;">${escHtml(l.city || l.province || '')}</div>
       <button class="map-popup-btn" onclick="openProfile(${l.id})">View Profile →</button>
     `)
+    // Open on hover (desktop); click still works for touch devices.
+    marker.on('mouseover', () => marker.openPopup())
   })
 
   // "You are here" pin
